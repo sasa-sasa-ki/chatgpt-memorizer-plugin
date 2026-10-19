@@ -1,0 +1,2 @@
+# chatgpt-memorizer-plugin
+メモライザー
