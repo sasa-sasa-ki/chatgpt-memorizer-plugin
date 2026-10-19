@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatgpt-memorizer-plugin",
+  "version": "0.1.0",
+  "description": "Private Memorizer v3 guidance and read-only MCP tools for canonical context, references, semantic save routing, and future evidence-first research.",
+  "author": {
+    "name": "sasa-sasa-ki"
+  },
+  "homepage": "https://workspace.sasanoha.dev/",
+  "extensions": {
+    "com.openai": {
+      "apps": "./.app.json",
+      "interface": {
+        "displayName": "Memorizer",
+        "shortDescription": "Canonical context and research",
+        "longDescription": "Private Memorizer v3 Plugin. Read canonical structure and references, inspect context and prepare evidence-based save routing without bypassing existing governance.",
+        "developerName": "sasa-sasa-ki",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "websiteURL": "https://workspace.sasanoha.dev/",
+        "defaultPrompt": [
+          "Use Memorizer to read the current canonical VERSION and charter before substantive recall or writes. Search related project/session/inbox and distinguish saved notes from decisions. When the Memorizer MCP tools are available, use them for read-only navigation and routing proposals; retain existing canonical save-first rules and verify GitHub remote writes."
+        ]
+      }
+    }
+  }
+}
