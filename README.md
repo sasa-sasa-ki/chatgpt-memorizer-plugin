@@ -17,4 +17,14 @@ ChatGPTから**正本の構造に沿って読み取り・検索・保存先判�
 - GitHubの正本と資料庫は別の責務。研究原典、検索結果、indexやcacheを自動的にcurrent authorityへ昇格させない。
 - `@plugins` は現状group。リポジトリはworkspace-coreで独立Gitプロジェクトとして操作できる。group自体のWorkspace化は別の検討対象。
 
-**状態:** 設計文書作成段階。MCP backend、実行ツール、Plugin登録、デプロイは未実装。Skillが見えていてもMCP toolが接続・公開済みとは判定しない。
+**状態（2026-10-19）:** Private Plugin パッケージ v0.1.0 は実装済み・検証済み。既存8 Skill + MCP routing Skillと、所有者が検証済みのshared ASDK App参照を同梱。
+
+Workspace App backendは[PR #41（draft）](https://github.com/sasa-sasa-ki/workspace-app/pull/41) のfeature branchでread-only / prepare-only MCP toolsを実装済み（8件の検証テスト、TypeScript/Astro型検査とbuild成功）。**未merge・未デプロイ・ChatGPT内tool露出のE2E未検証**。backendはまだ本番で呼べない。正本への自動書込み、GitHub remote最新照合、imozuru実調査処理は後続段階。
+
+## Pluginパッケージの検証
+
+```sh
+npm run verify
+```
+
+`plugin.json` と `.codex-plugin/plugin.json`、`.app.json`、Skill 9件の契約を検査する。既存Skillは2026-10-19時点の読み取り可能なバージョンを原文維持でパッケージに含め、現在の正本憲章・Skillに上書き権限を持たせない。
