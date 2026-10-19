@@ -6,11 +6,12 @@ ChatGPTから**正本の構造に沿って読み取り・検索・保存先判�
 
 - [アーキテクチャ v0.3](docs/architecture.md) — 正本と資料庫の参照、未定義ディレクトリ検出、自動誘導保存、imozuruの調査機能
 - [MCPツール契約 v0.3](docs/tool-contracts.md) — tools/listに公開する候補、read/write境界、sourceとcommitの検証
+- [登録ガイド](docs/registration.md) — 本番MCP URL、OAuth、7ツール、登録後の確認点
 - [研究エンジン v0.2（資料庫）](https://github.com/sasa-sasa-ki/memorizer-references/blob/main/memorizer/chatgpt-memorizer-plugin-research-engine-design-v0.2.md) — 原典探索、引用照合、実行フェーズ
 
 ## 配置と実行上の境界
 
-- Plugin endpoint候補: `https://workspace.sasanoha.dev/apps/memorizer/mcp`
+- Plugin endpoint（本番で配信確認済み）: `https://workspace.sasanoha.dev/apps/memorizer/mcp`
 - Local: `@dev/@projects/@plugins/chatgpt-memorizer-plugin`
 - 正本: `sasa-sasa-ki/memorizer-data` current canonical branch / `VERSION` / `charters/charter.md`
 - 作業場: `sasa-sasa-ki/workspace-core` の既存Action Contract
@@ -19,7 +20,7 @@ ChatGPTから**正本の構造に沿って読み取り・検索・保存先判�
 
 **状態（2026-10-19）:** Private Plugin パッケージ v0.1.0 は実装済み・検証済み。既存8 Skill + MCP routing Skillと、所有者が検証済みのshared ASDK App参照を同梱。
 
-Workspace App backendは[PR #41（draft）](https://github.com/sasa-sasa-ki/workspace-app/pull/41) のfeature branchでread-only / prepare-only MCP toolsを実装済み（8件の検証テスト、TypeScript/Astro型検査とbuild成功）。**未merge・未デプロイ・ChatGPT内tool露出のE2E未検証**。backendはまだ本番で呼べない。正本への自動書込み、GitHub remote最新照合、imozuru実調査処理は後続段階。
+Workspace App backendは[PR #41（draft）](https://github.com/sasa-sasa-ki/workspace-app/pull/41) のfeature branchでread-only / prepare-only MCP toolsを実装済み（8件の検証テスト、TypeScript/Astro型検査とbuild成功）。**元PR #41は未mergeですが、本番互換の統合branchを2026-10-19に配信しました。Cloudflare 100% deploymentと未認証OAuth入口を確認済みです。** 登録後のChatGPTでの認証付きtools/call E2Eは未確認です。正本への自動書込み、GitHub remote最新照合、imozuru実調査処理は後続段階。
 
 ## Pluginパッケージの検証
 
