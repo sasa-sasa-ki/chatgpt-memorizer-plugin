@@ -48,3 +48,10 @@ description: Memorizer専用MCPの露出・到達・正本の最新性を判定�
 `memorizer.save` は将来公開する正本用の独立したwrite tool。研究実行に依存させず、まずinboxのcreate-onlyから始め、競合検出・remote readbackが検証されるまで実在するものとして案内しない。imozuru型研究は資料庫へ出典付き成果を保存し、research runの中間stateを正本sessionと混同しない。設計: [v0.3](https://github.com/sasa-sasa-ki/memorizer-references/blob/main/memorizer/memorizer-save-session-continuity-research-resume-v0.3.md)。
 
 endpoint候補: `https://workspace.sasanoha.dev/apps/memorizer/mcp`。既存Workspace Appの認証、shared ASDK Gatewayを使い、D1/DOを増やさない。正本を操作する唯一の権威はGitHub正本の現行憲章と対象authorityである。
+
+
+## セッション・完了ゲート・資料整理の接続
+
+sessionはgoal/anchor・currentFocus・confirmed/unresolved・nextSafeActionの意味を所有し、Git/CI実測を自分で証明しない。Workspace Coreの `repository.checkpoint` は、現在のstable runtimeで `core.contract` を確認できた場合だけ呼ぶ。未導入時は `git.status`、GitHub遠隔SHA、`task.receipt` で確認する。Progress Pluginは表示と短期経過であり、Gitの成果証明とは区別する。
+
+正本と資料庫の整理候補にはToolbox `npm run audit:surfaces` を使用可能。Pluginの新しいMCP toolとして存在すると誤認しない。監査出力は非権威・非書込・ローカル観測であり、session内容や採択decision、project currentを勝手に書き換えない。別チャットでdirtyな正本作業ツリーを保全する。
