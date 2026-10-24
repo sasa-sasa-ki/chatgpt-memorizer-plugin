@@ -25,7 +25,7 @@ const dirs=(await readdir("skills",{withFileTypes:true})).filter(x=>x.isDirector
 for(const slug of allowed){
   assert.ok(dirs.includes(slug),`missing skill ${slug}`);
   const content=await readFile(`skills/${slug}/SKILL.md`,"utf8");
-  assert.ok(content.startsWith("---\n"),`missing YAML frontmatter ${slug}`);
+  assert.ok(/^---\r?\n/u.test(content),`missing YAML frontmatter ${slug}`);
   assert.ok(content.includes(`name: ${slug}`),`name mismatch ${slug}`);
   assert.ok(content.includes("description:"),`description missing ${slug}`);
 }
