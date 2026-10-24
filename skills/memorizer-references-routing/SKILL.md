@@ -55,3 +55,8 @@ description: 資料庫 memorizer-references へ技術資料・外部資料・設
 ## Alias
 
 `資料庫` は常に `sasa-sasa-ki/memorizer-references` を指します。
+
+
+## 資料庫の整理・出典点検
+
+`LIBRARY-GUIDE.md` を分類基準として読み、Toolbox `audit:surfaces` でread-onlyの出典・リンク・分類候補を列挙できる。機械的な `source-provenance-review` はHTTP(S)リンク不足の候補であり、出典の不存在や資料の無効を断定しない。スナップショットの日時、原典と解説、使用ライセンス、GitHubの現行状態を確認し、整理に必要なもののみ変更する。資料庫の記録から正本decisionへ自動昇格しない。
