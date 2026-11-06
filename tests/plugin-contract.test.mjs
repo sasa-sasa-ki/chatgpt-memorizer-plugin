@@ -19,3 +19,17 @@ test("plugin package binds only a verified ASDK identity",async()=>{
   assert.match(app.apps.memorizer.id,/^asdk_app_/);
   assert.equal(app.apps.memorizer.required,true);
 });
+
+test("shared Sasanoha memory is routed without granting direct writes",async()=>{
+  const bootstrap=await read("skills/memorizer-bootstrap/SKILL.md");
+  const canon=await read("skills/memorizer-canon-operations/SKILL.md");
+  const routing=await read("skills/memorizer-mcp-routing/SKILL.md");
+  for(const role of ["sasanoha-note","sasanoha-discovery","sasanoha-letter"]){
+    assert.ok(routing.includes(role),`missing routed role ${role}`);
+  }
+  assert.ok(bootstrap.includes("memory/sasanoha/README.md"));
+  assert.ok(canon.includes("projects/hojosan/project.md"));
+  assert.ok(canon.includes("下書き"));
+  assert.ok(routing.includes("prepare-only"));
+  assert.ok(routing.includes("GitHubへの書き込み許可は追加しない"));
+});

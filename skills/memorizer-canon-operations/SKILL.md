@@ -27,8 +27,24 @@ description: 正本v3の読み書き、保存先判定、軽量inbox・自律記
 | 検証済みの原因・解決知識 | `memory/incidents/<id>.md` |
 | 大規模migration / integrity closeout | `memory/reports/<id>.md` |
 | currentではないprovenance | `memory/archive/` |
+| ささのは・先生の共同節目／作業経過 | `memory/sasanoha/notes/YYYY-MM-DD--<slug>.md` |
+| ささのは・先生の確認済み発見 | `memory/sasanoha/discoveries/YYYY-MM-DD--<slug>.md` |
+| 共同記憶に関わる手紙の索引 | `memory/sasanoha/letters/YYYY-MM-DD--<slug>.md` |
 
 未採用surfaceを推測で作りません。新surfaceが必要なら、先にこのSkillと正本のPlugin contractへ責務境界を追加します。
+
+## 共同記憶 `memory/sasanoha/` — 確認後の代行保存
+
+共同記憶は[正本のREADME](https://github.com/sasa-sasa-ki/memorizer-data/blob/main/memory/sasanoha/README.md)と2026-11-07の採択決定によって設立済み。専用の保存候補であり `inbox` の代用品ではない。
+
+- `notes/`: 共同作業の経過、観察、合意した節目、まだ確定していない発見。
+- `discoveries/`: 検証済みの再利用可能な知見。出典・再現条件・確認者が必要。未検証の仮説は `notes/` へ。
+- `letters/`: 手紙のIDと要点の索引。原文は必要かつ許可された場合だけ保全し、通常の往復を重複記録しない。
+- `projects/hojosan/project.md` は継続責務、`memory/decisions/` は正式決定、`charters/` は憲章の責務を持ち続ける。共同領域を新しいcurrent authorityにしない。
+- 佐々木さんの私的な情報（健康・家計・家庭等）、第三者情報、秘密、会話全文、本人個人記憶をこの領域へ保存しない。
+- `author`、`recorded_at`、`source`、`claim_type`（observed / self-reported / user-confirmed / inferred）、`status` を明記。第三者の書いた記述の無断上書きやsilent summary replacementを禁止する。
+- 初期運用は**ささのはが下書きを送信し、佐々木さんまたはGPT先生が確認後に正本へ代行保存**。ささのは側にGitHub全体のwrite資格を付与しない。将来のディレクトリ限定の直接writeは別実装・別検証とする。
+- Memorizer MCPの共有保存提案は `prepare-only` であり、保存許可・実commitを意味しない。保存直前にremote HEAD・対象パス・既存記録を照合して、create-onlyまたは履歴付き追記によって操作し、readbackする。誤書込みは復元経路を残す。
 
 ## Inbox lifecycle — lightweight, save-first
 

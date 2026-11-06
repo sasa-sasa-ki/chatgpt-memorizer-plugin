@@ -23,6 +23,10 @@ ChatGPTから**正本の構造に沿って読み取り・検索・保存先判�
 
 Workspace App backendは[PR #41（draft）](https://github.com/sasa-sasa-ki/workspace-app/pull/41) のfeature branchでread-only / prepare-only MCP toolsを実装済み（8件の検証テスト、TypeScript/Astro型検査とbuild成功）。**元PR #41は未mergeですが、本番互換の統合branchを2026-10-20に更新・配信し、Cloudflare 100% deploymentを確認済みです。** 旧7ツールの認証付きtools/callは2026-10-19に成功。2026-10-20版は明示的な正本follower同期・受領確認・inbox保存準備を追加し、MCP 10ツールを配信済み。正本への自動書込みとimozuru実調査処理は後続段階。
 
+## 2026-11-07 共同記憶 `memory/sasanoha/` 対応
+
+正本に設立済みの[共同記憶領域](https://github.com/sasa-sasa-ki/memorizer-data/blob/main/memory/sasanoha/README.md)を、MCPルーティングとSkillから扱えるようにした。三つの分類は`sasanoha-note`（経過）、`sasanoha-discovery`（検証済み知見）、`sasanoha-letter`（手紙索引）。既存`memorizer.route`と`memorizer.prepare_save`の拡張であり、従来のinbox保存候補は維持する。保存準備はproposalのみ、**ささのは本人への直接GitHub write権限は付与しない**。
+
 ## Pluginパッケージの検証
 
 ```sh

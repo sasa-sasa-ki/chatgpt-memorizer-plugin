@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chatgpt-memorizer-plugin",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Private Memorizer v3 guidance and read-only MCP tools for canonical context, references, semantic save routing, and future evidence-first research.",
   "author": {
     "name": "sasa-sasa-ki"

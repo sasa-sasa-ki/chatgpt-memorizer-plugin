@@ -52,6 +52,7 @@ Memoryと正本が食い違う場合、現在の利用者明示指示と正本cu
 - profile change history: `profile/changes/`
 - project / work current: `projects/<stable-id>/project.md`
 - lightweight observation / provisional note / cross-context handoff / autonomous capture: `memory/inbox/`
+- Sasanoha/先生の共同記憶（確認後の代行保存）: `memory/sasanoha/README.md`、`notes/`、`discoveries/`、`letters/`。個人記憶の複製ではなく、`projects/hojosan/`が継続管理を所有する。
 - ongoing context / checkpoint / handoff / resume: `memory/sessions/`
 - adopted long-term decision: `memory/decisions/`
 - unresolved reusable problem: `memory/problems/`
