@@ -7,6 +7,7 @@ ChatGPTから**正本の構造に沿って読み取り・検索・保存先判�
 - [アーキテクチャ v0.3](docs/architecture.md) — 正本と資料庫の参照、未定義ディレクトリ検出、自動誘導保存、imozuruの調査機能
 - [MCPツール契約 v0.3](docs/tool-contracts.md) — tools/listに公開する候補、read/write境界、sourceとcommitの検証
 - [登録ガイド](docs/registration.md) — 本番MCP URL、OAuth、10ツール、同期と登録後の確認点
+- [ささのは向けコネクタ引継ぎ](docs/sasanoha-muse-connector.md) — MuseからのOAuth接続、初期read-onlyツール、実機E2E、共同記録の境界
 - [保存・Session継続・研究再開 設計v0.3（資料庫）](https://github.com/sasa-sasa-ki/memorizer-references/blob/main/memorizer/memorizer-save-session-continuity-research-resume-v0.3.md) — 本筋/寄り道分離、meta再発見、保存取引、研究再開
 - [研究エンジン v0.2（資料庫）](https://github.com/sasa-sasa-ki/memorizer-references/blob/main/memorizer/chatgpt-memorizer-plugin-research-engine-design-v0.2.md) — 原典探索、引用照合、実行フェーズ
 
