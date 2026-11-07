@@ -28,6 +28,15 @@ Workspace App backendは[PR #41（draft）](https://github.com/sasa-sasa-ki/work
 
 正本に設立済みの[共同記憶領域](https://github.com/sasa-sasa-ki/memorizer-data/blob/main/memory/sasanoha/README.md)を、MCPルーティングとSkillから扱えるようにした。三つの分類は`sasanoha-note`（経過）、`sasanoha-discovery`（検証済み知見）、`sasanoha-letter`（手紙索引）。既存`memorizer.route`と`memorizer.prepare_save`の拡張であり、従来のinbox保存候補は維持する。保存準備はproposalのみ、**ささのは本人への直接GitHub write権限は付与しない**。
 
+## 2026-11-07 Concept Yard（構想置場）への誘導対応
+
+Plugin v0.1.3では、正式Project化前の構想を**ローカルConcept Yardに保管するルーティング指針**を `memorizer-mcp-routing` Skillへ追加した。正本は採択判断と最小限の索引を保持し、設計本文・`yard.json`・PoCはローカルで育成する。`shared-site-bbs` の仮配置は `@dev/memo/concept-yard/concepts/shared-site-bbs/`。
+
+- `memorizer.route` や `memorizer.prepare_save` は従来どおり **正本向けprepare-only** で、Concept Yardを新しい`canon`保存先に加えない。
+- ローカルの構想を実際に保存・読み取りする際は、現行作業場を確認してWorkspace Coreのファイル操作を使う。今回、Memorizer MCPに新しい書込toolは追加していない。
+- Concept Yard内の構想を正本`projects/`へ無条件に昇格させず、後のPromotion Reviewを必須とする。
+- Workspace固有の実在pathは仮配置なので、移動時には作業場の実測結果に従う。
+
 ## Pluginパッケージの検証
 
 ```sh

@@ -37,6 +37,18 @@ description: Memorizer専用MCPの露出・到達・正本の最新性を判定�
 
 **MCPと実際の権限の差**: 現在の`memorizer.route`・`memorizer.prepare_save`は提案だけ。新しい`memorizer.save`は未公開であり、書込み可能と偽らない。実保存は既存のGitHub正本操作でremote readbackする。将来の`memorizer.save`内部でも、意味論的分類→meta/schema読込→target権限・HEAD照合→条件付きGitHub保存→readbackをひとつの操作契約として扱い、任意pathの書込みを解放しない。読み込み側もpath/証拠日/採択状態/現行適用条件を返し、発見した記録を全てcurrentと扱わない。
 
+## Concept Yard（構想置場）への保存・参照
+
+未成熟なソフトウェア構想の設計本文・試作は、正本の `projects/` ではなく、2026-09-01採択の **Concept Yard ローカル育成領域**で扱う。これは `memorizer-data` / `memorizer-references` / `memorizer-sandbox` とは別の**非正本の作業面**であり、MCPの `canon|references|toolbox` scopeや、`memorizer.route` / `memorizer.prepare_save` の新しい保存surfaceではない。PluginがConcept Yard専用のMCP write toolを提供するとは説明しない。
+
+- **配置先の解決**: 作業場コアの `workspace.scopes` / `workspace.map` と対象の `concept.md` / `yard.json` を実測し、現在実在するローカルの構想置場を選ぶ。物理pathやaliasは固定のMCPスキーマに追加しない。2026-11-07時点の `shared-site-bbs` は `@dev/memo/concept-yard/concepts/shared-site-bbs/` に仮配置済みだが、将来移動する場合がある。
+- **保存操作**: 正本とは異なり、ローカル保存は既存 Workspace Core の制約された `file.read` / `file.create` / `file.patch` 等で、実在対象と既存内容を照合して行う。`concept.md` は目的・仮説・試行・課題・次の検証、`yard.json` は最小の状態だけとする。既存fileは競合確認なしに上書きしない。
+- **権威の分離**: 正本に必要なら要点のみ `memory/inbox/` へsave-firstで残し、Concept Yardの設計詳細を `projects/<id>/project.md` や `memory/decisions/` に自動昇格させない。正式化の際は人間の意思とPromotion Reviewを必要とする。
+- **外部同期の抑止**: Yard段階では独立remote Git repositoryの作成、GitHub push、常設CI、production deployを原則行わない。local Gitの小規模PoCは可能だが、明示的な承認を要する拡張には事前に境界を確認する。
+- **未発見時**: 実在するConcept Yardを特定できないときは、存在を捏造したり正本projectを自動生成したりしない。仮配置を行う場合は利用者の意図と現行作業場の許容範囲を照合し、その旨を明示する。
+
+参照: `memorizer-data/memory/decisions/2026-09-01--adopt-concept-yard-local-incubation-model.md`。初期例: `shared-site-bbs` の正本軽量記録 `memory/inbox/2026-11-07--shared-personal-site-bbs-concept.md`。
+
 ## ディレクトリとテンプレートの自己発見
 
 記憶・先行会話要約がなくても、新chatで `VERSION` / current charterを確認し、対象directoryの `meta.md`、必要な `manage/schemas/*.schema.md`、target current fileへ進む。`memorizer.structure`で範囲を絞り、`memorizer.read`で正本の `meta.md` を実際に読む。ローカルfollowerならremote freshness未確認を明記し、writeに際してGitHub `main`を再確認する。ファイルの存在だけで保存権限・新しいcurrent authorityを認めない。新たな権威registryや強制入力欄は追加しない。

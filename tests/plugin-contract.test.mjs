@@ -33,3 +33,16 @@ test("shared Sasanoha memory is routed without granting direct writes",async()=>
   assert.ok(routing.includes("prepare-only"));
   assert.ok(routing.includes("GitHubへの書き込み許可は追加しない"));
 });
+
+test("Concept Yard remains local incubation, not a canonical MCP save surface",async()=>{
+  const routing=await read("skills/memorizer-mcp-routing/SKILL.md");
+  const readme=await read("README.md");
+  assert.ok(routing.includes("Concept Yard（構想置場）"));
+  assert.ok(routing.includes("workspace.scopes"));
+  assert.ok(routing.includes("shared-site-bbs"));
+  assert.ok(routing.includes("Promotion Review"));
+  assert.ok(routing.includes("非正本の作業面"));
+  assert.ok(routing.includes("MCP write toolを提供するとは説明しない"));
+  assert.ok(readme.includes("Concept Yard（構想置場）への誘導対応"));
+  assert.ok(readme.includes("Plugin v0.1.3"));
+});
