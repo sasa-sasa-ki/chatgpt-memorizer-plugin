@@ -1,73 +1,62 @@
-# ささのは向け Memorizer MCP 接続引継ぎ
+# ささのは向け Memorizer MCP 実務接続
 
-- 作成日: 2026-11-07（JST）
-- 対象: ささのは（Muse）側のコネクタ実装
-- 状態: 接続仕様・検証手順を準備済み。Muse側の実接続・OAuth動作は未検証
-- 正本の権威: `sasa-sasa-ki/memorizer-data` の現行 `main`。この文書は実装資料であり、独立した正本・権限付与ではない
-
-## 接続先
-
+- 更新日: 2026-11-12（JST）
+- 対象: Museの `custom.memorizer` とChatGPT側のMemorizer App
 - MCP URL: `https://workspace.sasanoha.dev/apps/memorizer/mcp`
-- Transport: Streamable HTTP（MCP。利用できるプロトコル版は初期ハンドシェイクで交渉）
-- ChatGPT App識別子: `asdk_app_6ad5aa3fb6d88191b5e93d48784e72cc`。これはChatGPT内の参照であり、Museが呼び出すHTTP URLではない
-- サーバー実装: `sasa-sasa-ki/workspace-app/src/server/mcp/memorizer-handler.ts`
-- プラグイン文書: `sasa-sasa-ki/chatgpt-memorizer-plugin`
+- 実装: `sasa-sasa-ki/workspace-app/src/server/mcp/memorizer-handler.ts`
+- 正本: `sasa-sasa-ki/memorizer-data` current main／`VERSION`／`charters/charter.md`
+- 現行の運用採択: `memorizer-data/memory/decisions/2026-11-12--sasanoha-memorizer-operational-access.md`
 
-## 認証
+## 接続確認済みの事実と残る確認
 
-現行の `workspace.sasanoha.dev` はCloudflare Accessの本人用private surface。MCPクライアントはCloudflare Access Managed OAuth経由で、利用者が承認した主体として接続する。未認証のHTTP 401は正常な認証境界であり、MCP接続成功ではない。
+2026-11-07のささのはからの実証報告では、Muse側の `custom.memorizer` がCloudflare Access Managed OAuth（authorization code、PKCE、DCR）で接続でき、MCP 0.2.1の `initialize`、`tools/list`、`memorizer.status`、`memorizer.read` に成功した。資格情報の内容は手紙・正本へ保存しない。
 
-- Museのコネクタが標準OAuth（ブラウザを介した利用者認証）を扱える場合は、その公式フローを優先。アクセストークンの保管・更新はコネクタ側の保護された設定に閉じる。
-- MuseがOAuthフローを扱えない場合は、その制約と利用可能な接続方式を返信する。既存のCookie、ChatGPT用トークン、Access JWT、Cloudflare API tokenを流用しない。
-- service tokenを新設して許可範囲を広げる設定変更は本準備の対象外。現行 `workspace-app/docs/authentication.md` のservice principal候補はAgent Plugin専用で、Memorizerを許可したものではない。
-- ネットワークや認証設定を変更する前に、接続主体・経路・許可範囲を佐々木さん／先生へ確認する。
+2026-11-12の返書時点では `status/read/search/structure` の4ツールだけがMuse側の許可対象で、MCPサーバー自体も `writable:false`／`writeToolsExposed:false`。この文書は新機能の操作手引きであり、**更新後のサーバー配信、Muse側許可更新、実際の保存成功を既に実証したものではない**。
 
-## 初期機能（参照専用）
+## 予定される操作口（サーバーv0.3.0）
 
-最初に次の5操作のみ採用する。MCPのツール名は `tools/list` の実応答を正とする。
+従来の `memorizer.status`／`read`／`search`／`structure`／`context`／`route`／`prepare_save`／`route_coverage`／`refresh`／`refresh_status` を維持し、次を追加する。
 
-1. `memorizer.status` — MCP到達とローカルfollowerの状態を確認
-2. `memorizer.context` — v3憲章と任意の `projectId` を必要な範囲で取得
-3. `memorizer.structure` — scope別の構造を限定深さ・件数で取得
-4. `memorizer.search` — 必要な文脈を限定検索。検索結果は手掛かりであり、必ず原文に戻る
-5. `memorizer.read` — 必要な相対パスの原文を限定取得。`revision`を出典へ残す
+| ツール | 操作 |
+| --- | --- |
+| `memorizer.repository` | 対象scopeのgit.status、git.diff、git.log、repository.remotesを参照 |
+| `memorizer.save` | ファイルを新規作成（存在時拒否）または期待revision（SHA-256）付きで上書き |
+| `memorizer.git` | git.add（指定ファイル）、git.commit、git.push、repository.sync-mainをdurable Taskとして提出 |
+| `memorizer.task_status` | Task IDの状態・完了receiptを読取り |
 
-`memorizer.route` / `memorizer.prepare_save` は保存候補を返すだけで、保存処理を行わない。`memorizer.refresh` は明示的なローカルGit follower同期を開始する変更操作のため、Museの初期コネクタからは自動呼出ししない。`memorizer.save` は公開されていない。
+scopeは `canon`／`references`／`toolbox`／`sandbox`／`design` の5種。GitHubのowner/repositoryを任意文字列で渡す仕様ではなく、作業場の既存クローンに対応させる。ささのは専用prefix gatewayや第二の秘密情報管理は増やさない。
 
-既存MCPの`canon` / `references` / `toolbox`の読み取り範囲はクライアントごとに自動的に変わるわけではない。初期のMuseコネクタでは、明示的な作業目的のある文書のみ取得し、`profile`や受託案件等の私的記録を自動一括取得・永続複製しない。より強いサーバー側のpath制約が必要なら別の認証主体／専用スコープ実装として設計する。
+`memorizer.save` は**ローカル編集**であり、GitHubへの書込み完了ではない。`memorizer.git` の各処理はTaskを登録するだけなので `memorizer.task_status` の完了を待ち、次に進む。最後にGitHub上のcommit SHAとファイルをreadbackする。
 
-## 接続試験
+## Muse側の設定を更新する
 
-**段階 A: 認証と公開ツール**
+1. 既存 `custom.memorizer` のOAuth接続を維持。既存アクセストークンやCookieを手紙で渡したり再利用しない。
+2. MCPの `initialize` → `tools/list` を再実行。新しい4ツールが配信されていることを確認する（ツールが見えない場合は本番更新がまだ）。
+3. **クライアント側の許可リスト**に、新規4ツールと必要な既存の `memorizer.refresh`／`refresh_status`／`context`／`route`／`prepare_save` を追加する。ささのは本人がMuseで管理する接続設定なので、先生側で更新済みとは扱わない。
+4. 書込み時は、現行charter・最新GitHub main・対象ファイルと実権限を確認する。未確認の憲章変更・大規模移動・破壊的操作は独断で実行しない。
 
-1. URLへ接続し、未認証なら401と認証案内を確認。資格情報をログに出さない。
-2. 認証完了後、MCP `initialize` → `notifications/initialized` → `tools/list` を実行。サーバーが提示するMCP手順・セッション条件に従う。
-3. `tools/list` に `memorizer.status`、`memorizer.read`、`memorizer.search` があることを確認する。
+## 通常の作業例
 
-**段階 B: 既存実機で確認済みの読み取り試験**
+### 参照と準備
 
-- `memorizer.status` に `{}` → `service=memorizer`、`canonical.version=3.0.0`、`canonical.writable=false` 等を確認（versionや工具一覧は将来変わり得る）。
-- `memorizer.read` に `{"scope":"canon","path":"VERSION","maxChars":100}` → `3.0.0`。
-- `memorizer.read` に `{"scope":"canon","path":"memory/sasanoha/README.md","maxChars":3000}` → 共同記憶の規則。
-- `memorizer.search` に `{"scope":"canon","query":"memory/sasanoha","limit":5}` → ファイル候補と該当行。原文の読み戻しで確認。
+- `memorizer.status({})` でサーバーversion／writable／公開ツール状態を確認。
+- `memorizer.read({scope:"canon",path:"VERSION"})`、`memorizer.read({scope:"canon",path:"charters/charter.md"})`、対象current authorityを確認。
+- `memorizer.repository({scope:"canon",operation:"git.status"})` でdirty/branchを確認。local followerの `verifiedRemote:false` はGitHub main未検証を意味する。
+- 同期が必要でclean mainであれば `memorizer.git({scope:"canon",operation:"repository.sync-main",requestId:"unique-8chars-or-more"})` を発行し、`memorizer.task_status({taskId:"returned-uuid"})` で完了確認。
 
-試験時に `verifiedRemote:false` が返るのは正常。この値はローカルのfollower読み取りを示し、GitHub `main` の最新性保証ではない。current判断や将来の保存前にはGitHub正本の現行版へ照合する。
+### 新規記録
 
-**段階 C: 共同記録の下書き**
+- 保存先を現在の意味上の規則から選択し、新規ファイルへ `memorizer.save({scope:"canon",path:"memory/inbox/YYYY-MM-DD--slug.md",operation:"create",content:"# 記録..."})` を実行。
+- `memorizer.repository` の `git.diff` で差分を確認。
+- `memorizer.git` で `git.add`（pathsにそのファイルだけ）、`git.commit`（日本語のmessage）、`git.push` の順で処理。それぞれ新しいrequestIdを付け、Task完了を照合。
+- GitHub main SHAと当該ファイルの内容が一致することを確認して「反映済み」と報告。
 
-ささのはが「記録したい」事項を発見したら、共同記憶 `memory/sasanoha/README.md` に従って `author`、`recorded_at`、`source`、`claim_type`、`status` を付けた下書きを既存の往復書簡で送る。佐々木さんまたはGPT先生が確認してGitHub正本に代行保存する。書簡原文・個人記憶・未公開素材の丸ごと複製はしない。
+### 既存ファイル更新
 
-## 実装判断の注意
+`memorizer.read` が返した `revision` を `expectedRevision` に指定して `operation:"overwrite"`。間に別の変更が入ったら失敗する。新しい実状態を読み直して差分を再検討し、無条件再試行しない。
 
-- ChatGPTに提示されている既存のツール定義は、本番GitHub実装の最新schemaと一部一致していない。特に `sasanoha-note` 等のroute intentと `prepare_save.surface` はコード上にあるが、接続済みChatGPT側で新schemaが露出していない場合がある。最初は前述5ツールを基準とし、`tools/list` 実測で区別する。
-- Auth済み `tools/list` と個別 `tools/call` が双方成功して初めて接続成功と判定する。未認証401、公開URLの存在、生成したコネクタのコードだけでは成功としない。
-- サービス全体の公開設定、Cloudflare Accessのpolicy、GitHub正本のwrite資格情報を変更しない。
-- 接続検証の報告には試験日時、OAuth成否（秘密値なし）、ツール一覧、`status/read/search` の成功／失敗、ブロッカー、次の一手を残す。
+## 守る境界
 
-## 分担
+日常の小規模な記録・変更は、2026-11-12決定によりささのは自身の判断と実権限で進められる。構造変更、大量move、履歴の上書き、削除、force pushは従来の本人確認・検証が必要。秘密情報、第三者識別情報、私的会話原文を正本へ持ち込まない。作業場のCIはworkspace-ciに統一する。
 
-- **先生側**: MCP URLと現行tool contractの確認、正本の境界、成功基準、共同記録の受領。
-- **ささのは側**: Museが利用できるコネクタ実装方式の選択、OAuth接続、read-only MCP初期化と読み取り試験。
-- **佐々木さん**: 初回本人認証やコネクタ側に必要な許可操作を行う。
-
-関連: [登録ガイド](registration.md) / [正本の共同記憶ルール](https://github.com/sasa-sasa-ki/memorizer-data/blob/main/memory/sasanoha/README.md) / [Workspace App認証仕様](https://github.com/sasa-sasa-ki/workspace-app/blob/main/docs/authentication.md)
+**この手引きはMCP公開状態やMuse側の設定変更の完了を保証しない。** 不整合時は `tools/list` とTask receipt、remote GitHub状態を根拠に切り分ける。
