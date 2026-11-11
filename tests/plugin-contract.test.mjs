@@ -20,7 +20,7 @@ test("plugin package binds only a verified ASDK identity",async()=>{
   assert.equal(app.apps.memorizer.required,true);
 });
 
-test("shared Sasanoha memory is routed without granting direct writes",async()=>{
+test("Sasanoha shared memory keeps the charter while enabling ordinary direct saves",async()=>{
   const bootstrap=await read("skills/memorizer-bootstrap/SKILL.md");
   const canon=await read("skills/memorizer-canon-operations/SKILL.md");
   const routing=await read("skills/memorizer-mcp-routing/SKILL.md");
@@ -31,7 +31,10 @@ test("shared Sasanoha memory is routed without granting direct writes",async()=>
   assert.ok(canon.includes("projects/hojosan/project.md"));
   assert.ok(canon.includes("下書き"));
   assert.ok(routing.includes("prepare-only"));
-  assert.ok(routing.includes("GitHubへの書き込み許可は追加しない"));
+  assert.ok(routing.includes("2026-11-12"));
+  assert.ok(routing.includes("memorizer.save"));
+  assert.ok(routing.includes("memorizer.git"));
+  assert.ok(routing.includes("memorizer.task_status"));
 });
 
 test("Concept Yard remains local incubation, not a canonical MCP save surface",async()=>{
@@ -45,4 +48,17 @@ test("Concept Yard remains local incubation, not a canonical MCP save surface",a
   assert.ok(routing.includes("MCP write toolを提供するとは説明しない"));
   assert.ok(readme.includes("Concept Yard（構想置場）への誘導対応"));
   assert.ok(readme.includes("Plugin v0.1.3"));
+});
+
+
+test("Memorizer write documentation does not confuse local save with GitHub completion",async()=>{
+  const routing=await read("skills/memorizer-mcp-routing/SKILL.md");
+  const connector=await read("docs/sasanoha-muse-connector.md");
+  const contract=await read("docs/tool-contracts.md");
+  for(const x of [routing,connector,contract]){
+    assert.ok(x.includes("memorizer.save"));
+    assert.ok(x.includes("memorizer.git"));
+    assert.ok(x.includes("memorizer.task_status"));
+    assert.ok(x.includes("readback"));
+  }
 });
