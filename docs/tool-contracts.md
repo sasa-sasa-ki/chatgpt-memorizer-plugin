@@ -29,7 +29,7 @@ scopeは以下の5種類：`canon`（memorizer-data）、`references`（memorize
 | `memorizer.git` | `scope`, `operation`, `requestId` | git.add／git.commit／git.push／repository.sync-main をdurable Taskとして登録（対象fileまたはcommitメッセージを追加指定） |
 | `memorizer.task_status` | `taskId` | Task結果の参照、再送しないためのreceipt確認 |
 
-`memorizer.save` の戻り値は `state=local-file-updated` とrevisionであり、GitHub反映済みという意味ではない。commitやpushの成功も、`memorizer.git` がTaskを受理しただけでは保証されない。Task IDで完了を確認し、最後に**GitHub current remote SHAと対象fileを再取得**して反映を確定する。
+`memorizer.save` の戻り値は `state=local-file-updated` とrevisionであり、GitHub反映済みという意味ではない。commitやpushの成功も、`memorizer.git` がTaskを受理しただけでは保証されない。Task IDで完了を確認し、最後に**GitHub current remote SHAと対象fileを再取得**（remote readback）して反映を確定する。
 
 `memorizer.git(operation="git.add")` は `paths` を明示（最大20ファイル）。`git.commit` は `message` を指定。`requestId` は長さ8以上の固有文字列とし、同じ操作の不明結果で重複実行しない。
 
