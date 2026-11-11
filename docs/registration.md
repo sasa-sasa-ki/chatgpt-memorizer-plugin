@@ -6,18 +6,18 @@
 - Transport: **Streamable HTTP**
 - 表示名（推奨）: `Memorizer`
 - 認証: 現行 `workspace.sasanoha.dev` の Cloudflare Access / OAuth フロー。OAuth sign-in は ChatGPT の登録画面で本人が行う。SecretやCookieを登録手順のテキストへ貼り付けない。
-- 提供範囲: **read-only / prepare-only**。現行正本 `GitHub main`を直接更新するツールはまだ公開していない。
+- 提供範囲: v0.2.1のread/prepareに加えv0.3.0でsave/repository/git/task_statusを実装。**本番公開とクライアント再登録はツール一覧で検証が必要**。
 
 ## 登録する操作
 
 1. ChatGPT のプラグイン / アプリ設定から、MCPサーバーを追加する操作へ進む。
 2. 上記の Streamable HTTP URLを正確に指定する。短い `/apps/memorizer` ではなく `/apps/memorizer/mcp` を使用する。
 3. 求められた場合、Cloudflare Access / OAuthで本人認証する。
-4. 登録済みのアプリ/プラグインのツール一覧を更新し、次の10ツールが公開されることを確認する。
+4. 登録済みのアプリ/プラグインのツール一覧を更新し、従来10ツールと新規4ツールが公開されることを確認する。
 5. `memorizer.status` と `memorizer.context` を使ってread-only E2Eを実施する。読み取り先は作業場ローカルのfollowerコピーであり、`verifiedRemote: false` が正しく付くことを確認する。
 6. 既存の `/mcp`、Development Toolkit、Agent Plugin、Progress Pluginが機能しているかを併せて確認する。
 
-## 公開を期待する10ツール
+## 公開を期待する14ツール（追加4件は本番配信後に実測）
 
 - `memorizer.status` — v3正本のローカル版・charterとremote freshness状態
 - `memorizer.structure` — 正本/資料庫/道具箱の構造と既存surfaceの区別
@@ -29,6 +29,10 @@
 - `memorizer.refresh` — 既存 `repository.sync-main` を使う、明示的なローカル follower 同期（GitHub正本には書き込まない）
 - `memorizer.refresh_status` — 同期Taskの結果・SHAを確認
 - `memorizer.prepare_save` — inbox候補の入力・内容検査（**まだ書き込まない**）
+- `memorizer.repository` — Git状態・差分・履歴のread-only確認
+- `memorizer.save` — 選択scopeのcreate/expectedRevision付きoverwrite（ローカルのみ）
+- `memorizer.git` — git.add/commit/push/同期をdurable Taskとして登録
+- `memorizer.task_status` — Taskの完了receipt確認
 
 ## Private Plugin パッケージ
 
@@ -46,7 +50,7 @@
 - 既存 `/mcp`、Agent Plugin MCPでも同じ未認証境界が維持される。Worker Service BindingはAgent含めて既存のまま。
 - Workspace Appの統合branch `feat/memorizer-freshness-save-20261020`、HEAD `118541126f1f21bb31671943554bed84ee038980` をデプロイ。
 - `workspace-ci ci.one-shot` がclone、install、check、buildのすべて成功。
-- **初期7ツールは2026-10-19に認証付き `tools/call` 成功。追加3ツールのクライアント露出には登録済みAppのツール一覧更新が必要。**GitHub remote確認は明示的な `memorizer.refresh` + `memorizer.refresh_status` の同期receiptで確認可能になったが、更新時点以降の絶対的な最新性を保証しない。正本write、imozuru本実行は未実装。
+- **初期7ツールは2026-10-19に認証付き `tools/call` 成功。追加3ツールのクライアント露出には登録済みAppのツール一覧更新が必要。**GitHub remote確認は明示的な `memorizer.refresh` + `memorizer.refresh_status` の同期receiptで確認可能になったが、更新時点以降の絶対的な最新性を保証しない。**2026-10-20当時は**正本write、imozuru本実行は未実装だった。2026-11-12のv0.3.0ソースにはローカル保存・Git操作を追加（稼働は配信と接続許可の検証後に確定）。imozuru本実行は未実装。
 - Cloudflare旧配信Worker version: `df0caa9c-abe2-481e-9061-c945a334a139`。回帰問題があればこのバージョンへの明示的な再配信を検討する（現在は旧版を自動復旧していない）。
 
 ## トラブルシュート
