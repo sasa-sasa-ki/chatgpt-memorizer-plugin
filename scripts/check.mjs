@@ -19,7 +19,7 @@ const allowed=new Set([
 "memorizer-bootstrap","memorizer-canon-integrity","memorizer-canon-migration",
 "memorizer-canon-operations","memorizer-references-routing",
 "memorizer-session-checkpoints","memorizer-toolbox-routing",
-"memorizer-workspace-access-routing","memorizer-mcp-routing"
+"memorizer-workspace-access-routing","memorizer-mcp-routing","memorizer-remote-operations"
 ]);
 const dirs=(await readdir("skills",{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
 for(const slug of allowed){
