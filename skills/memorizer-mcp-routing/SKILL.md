@@ -81,3 +81,7 @@ sessionはgoal/anchor・currentFocus・confirmed/unresolved・nextSafeActionの�
 5. GitHub remoteのcommit SHAと保存fileを読み戻す。未追跡file・並行変更・競合を破棄せず、失敗時は再照合する。大規模な構造変更・削除等は佐々木さんの明示確認を先に得る。
 
 **MCPのツール公開は使用権限の証明ではない。** 実操作は利用者承認、Cloudflare Access／workspace-coreの実際の権限、正本協働憲章に従う。
+
+## 0.4 remote操作候補
+
+新しい6操作と実露出確認・fallback・branch監査は `memorizer-remote-operations` を優先適用する。従来の `memorizer.save`/`git` はローカルcheckout経路として互換維持。リモート保存はTask登録だけでなく `memorizer.remote_status` のremote readbackを要する。ソース変更だけをインストール済みツール更新と扱わない。
