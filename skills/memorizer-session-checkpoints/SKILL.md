@@ -43,3 +43,7 @@ description: MANDATORY development-milestone session checkpoint. Apply proactive
 ## 次のchatの読込
 
 新chatで開発再開を依頼されたら、memoryや旧チャット要約だけで着手しない。`memorizer-bootstrap` → 同じ文脈の最新 `memory/sessions/` → `project.md` → relevant inbox/decision → GitHub / workspace実状態の順に照合する。最後の `nextSafeAction` を明確化して再開し、以後も新しいmilestoneで**同一sessionを継続更新**する。
+
+## 専用MCPを用いる優先経路（0.4）
+
+`memorizer-remote-operations` を併用する。実際に `memorizer.session_checkpoint` が利用できる場合は、remote_read → checkpoint → remote_status（verifiedRemote=true）を通常経路とする。旧inventoryでは既存GitHub保存経路へfallbackし、節目の記録を省略しない。一定の発話数は補助目安であり、自動イベント監視の保証ではない。
