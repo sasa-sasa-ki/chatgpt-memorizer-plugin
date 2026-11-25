@@ -62,3 +62,9 @@ test("Memorizer write documentation does not confuse local save with GitHub comp
     assert.ok(x.includes("readback"));
   }
 });
+
+
+test("remote operations preserve checkpoint and branch maintenance boundaries",async()=>{
+ const s=await read("skills/memorizer-remote-operations/SKILL.md");
+ for(const term of ["memorizer.remote_read","memorizer.session_find","memorizer.session_checkpoint","memorizer.remote_save","memorizer.branch_audit","memorizer.remote_status","verifiedRemote=true","expectedRevision","削除は自動化しない"]) assert.ok(s.includes(term),term);
+});
