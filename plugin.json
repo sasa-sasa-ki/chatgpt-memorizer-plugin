@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chatgpt-memorizer-plugin",
-  "version": "0.1.3",
-  "description": "Private Memorizer v3 guidance and read-only MCP tools for canonical context, references, semantic save routing, and future evidence-first research.",
+  "version": "0.1.4",
+  "description": "Private Memorizer v3 guidance for guarded remote read/write, session checkpoints, repository maintenance and evidence-first research.",
   "author": {
     "name": "sasa-sasa-ki"
   },
@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "Memorizer",
         "shortDescription": "Canonical context and research",
-        "longDescription": "Private Memorizer v3 Plugin. Read canonical structure and references, inspect context and prepare evidence-based save routing without bypassing existing governance.",
+        "longDescription": "Private Memorizer v3 Plugin: canonical context, guarded remote saves, session checkpoints and branch maintenance with verified readback.",
         "developerName": "sasa-sasa-ki",
         "category": "Productivity",
         "capabilities": [
@@ -21,7 +21,7 @@
         ],
         "websiteURL": "https://workspace.sasanoha.dev/",
         "defaultPrompt": [
-          "Use Memorizer to read the current canonical VERSION and charter before substantive recall or writes. Search related project/session/inbox and distinguish saved notes from decisions. When the Memorizer MCP tools are available, use them for read-only navigation and routing proposals; retain existing canonical save-first rules and verify GitHub remote writes. For canonical/references organization, inspect relevant current authority and use the Toolbox read-only surface audit when available; never auto-promote, delete or overwrite concurrent work. For pre-project ideas, use the current Concept Yard local incubation workspace with Workspace Core file operations; never treat it as a canonical MCP save surface or auto-promote it into projects."
+          "Apply current canonical charter and memorizer-remote-operations first. At meaningful work milestones save the same session without waiting for an explicit request, use verified remote readback, preserve branch history and fall back if MCP inventory is stale."
         ]
       }
     }
