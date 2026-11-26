@@ -68,3 +68,9 @@ test("remote operations preserve checkpoint and branch maintenance boundaries",a
  const s=await read("skills/memorizer-remote-operations/SKILL.md");
  for(const term of ["memorizer.remote_read","memorizer.session_find","memorizer.session_checkpoint","memorizer.remote_save","memorizer.branch_audit","memorizer.remote_status","verifiedRemote=true","expectedRevision","削除は自動化しない"]) assert.ok(s.includes(term),term);
 });
+
+
+test("research intake uses references, preserves sources and verifies actual writes",async()=>{
+  const s=await read("skills/memorizer-research-intake/SKILL.md");
+  for(const term of ["scope=references","memorizer.remote_save","verifiedRemote=true","未保存","美術室","非正本"]) assert.ok(s.includes(term),term);
+});
