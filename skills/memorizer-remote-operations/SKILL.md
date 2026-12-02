@@ -26,3 +26,10 @@ description: Memorizerのremote main確認・自律session checkpoint・正本�
 - 書込み前に対象のexpectedHead・expectedRevision（既存ファイル）と正本canonicalHeadを揃える。通常の記録はmain直接。意図しないステージ・通常checkout更新・force push・ブランチ作成は行わない。資料庫・道具箱・実験場・美術室は正本へ自動昇格させない。
 - branch_auditは全既知repoのGitHub branch比較とローカルworktree観測。main、統合済み祖先候補、作業中、未統合・分岐、監査中の変更を区別。PR（squash含む）・dirty状態・担当者・保存履歴も確認する。削除は自動化しない。本人の別途承認・復元座標・最新SHA確認を要する。既存の正本/資料庫のsurface auditと組み合わせ、重複session・孤立パス・壊れた参照は候補として報告する。
 - 進行管理はProgress、再開の正本はsession。ツール出力・会話全文・資格情報を記録しない。通常の保存は構造変更に昇格させず、確認済み成果だけを保存する。
+
+## 作業場の予約競合・同期不良の扱い
+
+- `blocked` で startedAt / receipt が存在しないことを実測した未開始read/session検索/branch監査のみ、MCP 0.4.1の `retryableRead=true` / `memorizer.remote_retry_read` で一度だけ再試行する。同一の元Taskからの再試行は安定IDに収束する。新機能が未露出なら、先行同期Taskのterminal receiptを確認後、read-onlyの新しいrequestIdで有限回再照合するかGitHub connectorで直接読取りする。
+- save/checkpoint は上の自動再試行の対象外。結果不明、通信中断、既に開始されたTaskはactual remoteとreceiptを照合してから判断する。単なるblocked表示を保存失敗や成功と断定しない。
+- `memorizer.refresh` は0.4.1候補でscopeを指定できる。従来のcanon既定を維持。未配備/未露出時は既存scopeのgit(operation=repository.sync-main)またはWorkspace Appの同操作を使う。正本・資料庫・道具箱・美術室・素材所等の状態を個別確認。自動追従登録/実runtime配備は別確認。
+- 素材所は scope=assets のメタデータ参照・安全な同期のみ。原本の取得や書込みには memorizer-assets-routing を使う。

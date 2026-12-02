@@ -85,3 +85,6 @@ sessionはgoal/anchor・currentFocus・confirmed/unresolved・nextSafeActionの�
 ## 0.4 remote操作候補
 
 新しい6操作と実露出確認・fallback・branch監査は `memorizer-remote-operations` を優先適用する。従来の `memorizer.save`/`git` はローカルcheckout経路として互換維持。リモート保存はTask登録だけでなく `memorizer.remote_status` のremote readbackを要する。ソース変更だけをインストール済みツール更新と扱わない。
+
+## 素材所（assets）
+素材の収集・流用・検索は `memorizer-assets-routing` を使う。MCP 0.4.1候補ではscope=assetsのメタデータ読取・検索・同期を提供し、汎用テキスト書込は行わない。未配備/未露出の場合はWorkspace Appで素材所のカタログを確認する。既存のConcept Yard・正本への自動昇格禁止は維持。

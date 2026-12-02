@@ -93,6 +93,7 @@ sessionはchat単位ではなくcontext単位です。新しいchatでも同一�
 - 資料庫 -> `sasa-sasa-ki/memorizer-references`
 - 実験場 -> `sasa-sasa-ki/memorizer-sandbox`
 - 道具箱 -> `sasa-sasa-ki/memorizer-toolbox`
+- 素材所 -> `sasa-sasa-ki/memorizer-assets`（素材原本とライセンス。memorizer-assets-routing）
 - 作業場 -> local `@workspaces`
 - 作業場コア -> `sasa-sasa-ki/workspace-core`
 - workspace-ci -> `sasa-sasa-ki/workspace-ci`
