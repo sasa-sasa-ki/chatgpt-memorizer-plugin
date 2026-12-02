@@ -74,3 +74,10 @@ test("research intake uses references, preserves sources and verifies actual wri
   const s=await read("skills/memorizer-research-intake/SKILL.md");
   for(const term of ["scope=references","memorizer.remote_save","verifiedRemote=true","未保存","美術室","非正本"]) assert.ok(s.includes(term),term);
 });
+
+test("assets workflow preserves licenses and distinguishes retry from unsafe replay",async()=>{
+ const assets=await read("skills/memorizer-assets-routing/SKILL.md");
+ const remote=await read("skills/memorizer-remote-operations/SKILL.md");
+ for(const term of ["scope=assets","catalog.json","SHA-256","workspace-ci","再配布","非正本"]) assert.ok(assets.includes(term),term);
+ for(const term of ["retryableRead=true","memorizer.remote_retry_read","save/checkpoint","startedAt","receipt"]) assert.ok(remote.includes(term),term);
+});
